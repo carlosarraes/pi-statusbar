@@ -73,7 +73,12 @@ export default function (pi: ExtensionAPI) {
 							totalCost += m.usage.cost.total;
 						}
 					}
-					const fmt = (n: number) => n < 1000 ? `${n}` : n < 10000 ? `${(n / 1000).toFixed(1)}k` : `${Math.round(n / 1000)}k`;
+					const fmt = (n: number) =>
+						n < 1000 ? `${n}`
+						: n < 10000 ? `${(n / 1000).toFixed(1)}k`
+						: n < 1_000_000 ? `${Math.round(n / 1000)}k`
+						: n < 10_000_000 ? `${(n / 1_000_000).toFixed(1)}M`
+						: `${Math.round(n / 1_000_000)}M`;
 
 					const contextUsage = ctx.getContextUsage();
 					const ctxWindow = contextUsage?.contextWindow ?? 0;
