@@ -4,7 +4,7 @@ A [Pi coding-agent](https://github.com/badlogic/pi-mono/tree/main/packages/codin
 
 ## What it shows
 
-- Current folder name and git branch
+- Current path from your home directory (for example `~/projs/statusline`) and git branch
 - Git diff stats (`*modified`, `+staged`, `?untracked`)
 - Context window usage (color-coded: green → yellow → red)
 - Token usage (input/output) and session cost

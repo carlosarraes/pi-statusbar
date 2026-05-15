@@ -1,6 +1,13 @@
 import type { AssistantMessage } from "@mariozechner/pi-ai";
 import type { ExtensionAPI } from "@mariozechner/pi-coding-agent";
-import { truncateToWidth, visibleWidth, type TUI } from "@mariozechner/pi-tui";
+import { truncateToWidth, type TUI } from "@mariozechner/pi-tui";
+
+const formatPathFromHome = (cwd: string): string => {
+	const home = process.env.HOME;
+	if (!home) return cwd;
+	if (cwd === home) return "~";
+	return cwd.startsWith(`${home}/`) ? `~${cwd.slice(home.length)}` : cwd;
+};
 
 export default function (pi: ExtensionAPI) {
 	let diffCounts = { modified: 0, staged: 0, untracked: 0 };
@@ -54,7 +61,7 @@ export default function (pi: ExtensionAPI) {
 				dispose: () => { unsub(); tuiRef = null; },
 				invalidate() {},
 				render(width: number): string[] {
-					const basename = process.cwd().split("/").pop() || "/";
+					const folder = formatPathFromHome(process.cwd());
 
 					const branch = footerData.getGitBranch();
 					let branchSeg = branch || "no-repo";
@@ -93,7 +100,7 @@ export default function (pi: ExtensionAPI) {
 					else contextColored = ctxStr;
 
 					const sep = theme.fg("dim", " | ");
-					const folderPart = theme.fg("accent", basename);
+					const folderPart = theme.fg("accent", folder);
 					const branchPart = theme.fg("success", branchSeg);
 
 					const tokenPart = theme.fg("dim", `↑${fmt(totalInput)} ↓${fmt(totalOutput)} $${totalCost.toFixed(3)}`);
